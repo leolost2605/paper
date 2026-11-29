@@ -22,7 +22,9 @@ public class Paper.MoveHandler : Object {
     }
 
     construct {
-        var drag_gesture = new Gtk.GestureDrag ();
+        var drag_gesture = new Gtk.GestureDrag () {
+            touch_only = true
+        };
         drag_gesture.drag_begin.connect (on_drag_begin);
         drag_gesture.drag_update.connect (on_drag_update);
 
