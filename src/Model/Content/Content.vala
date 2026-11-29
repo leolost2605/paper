@@ -97,4 +97,23 @@ public class Paper.Content : Object {
         undo_stack.notify_selection_committed (removed_items, new Gee.ArrayList<Item> ());
         emit_changed ();
     }
+
+    /**
+     * This will also clear the selection by committing it.
+     */
+    public Gee.Collection<Item>? copy_selection () {
+        var items = selection.copy_items ();
+        commit_selection ();
+        return items;
+    }
+
+    public void insert_items (Gee.Collection<Item> items_to_insert) {
+        foreach (var item in items_to_insert) {
+            items.add (item);
+        }
+
+        undo_stack.notify_selection_committed (new Gee.ArrayList<Item> (), items_to_insert);
+
+        emit_changed ();
+    }
 }
