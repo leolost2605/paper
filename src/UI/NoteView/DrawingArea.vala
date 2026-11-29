@@ -47,18 +47,26 @@ public class Paper.DrawingArea : Granite.Bin {
         var delete_selection_action = new SimpleAction ("delete-selection", null);
         delete_selection_action.activate.connect (engine.delete_selection);
 
+        var copy_selection_action = new SimpleAction ("copy-selection", null);
+        copy_selection_action.activate.connect (copy_selection);
+
         var go_to_origin_action = new SimpleAction ("go-to-origin", null);
         go_to_origin_action.activate.connect (engine.go_to_origin);
 
         var import_pdf_action = new SimpleAction ("import-pdf", null);
         import_pdf_action.activate.connect (import_pdf);
 
+        var paste_action = new SimpleAction ("paste", new VariantType ("(dd)"));
+        paste_action.activate.connect (paste);
+
         var action_group = new SimpleActionGroup ();
         action_group.add_action (undo_action);
         action_group.add_action (redo_action);
         action_group.add_action (delete_selection_action);
+        action_group.add_action (copy_selection_action);
         action_group.add_action (go_to_origin_action);
         action_group.add_action (import_pdf_action);
+        action_group.add_action (paste_action);
         insert_action_group ("drawing-area", action_group);
     }
 
@@ -74,6 +82,16 @@ public class Paper.DrawingArea : Granite.Bin {
         }
     }
 
+    private void copy_selection () {
+        var val = engine.copy_selection ();
+
+        if (val == null) {
+            return;
+        }
+
+        get_clipboard ().set_value (val);
+    }
+
     private async void import_pdf () {
         var dialog = new Gtk.FileDialog () {
             title = _("Import PDF"),
@@ -85,5 +103,32 @@ public class Paper.DrawingArea : Granite.Bin {
         } catch (Error e) {
             warning ("Failed to import PDF: %s", e.message);
         }
+    }
+
+    private async void paste (Variant? param) {
+        var clipboard = get_clipboard ();
+
+        Value? val;
+        try {
+            val = yield clipboard.read_value_async (Engine.get_clipboard_type (), Priority.DEFAULT, null);
+        } catch (Error e) {
+            /* Nothing valid in the clipboard */
+            return;
+        }
+
+        if (val == null) {
+            warning ("No value in clipboard");
+            return;
+        }
+
+        double x, y;
+        param.get ("(dd)", out x, out y);
+
+        var point = Graphene.Point () {
+            x = (float) x,
+            y = (float) y
+        };
+
+        engine.paste (point, val);
     }
 }

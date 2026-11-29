@@ -11,29 +11,37 @@ template $PaperSelectionBar: Granite.Bin {
     transition-type: crossfade;
 
     child: Granite.Bin {
+      styles [
+        "penbar",
+        "card",
+      ]
+
+      child: Granite.Box {
         styles [
-          "penbar",
-          "card",
+          "content-margin",
         ]
 
-        child: Granite.Box {
-            styles [
-              "content-margin",
-            ]
+        child-spacing: single;
+        orientation: horizontal;
 
-            child-spacing: single;
-            orientation: horizontal;
+        Gtk.Button {
+          icon-name: "edit-copy";
+          action-name: "drawing-area.copy-selection";
 
+          styles [
+            "large-icons",
+          ]
+        }
 
-            Gtk.Button {
-                icon-name: "edit-delete";
-                action-name: "drawing-area.delete-selection";
+        Gtk.Button {
+          icon-name: "edit-delete";
+          action-name: "drawing-area.delete-selection";
 
-                styles [
-                    "large-icons",
-                ]
-            }
-        };
+          styles [
+            "large-icons",
+          ]
+        }
+      };
     };
   };
 }
