@@ -75,6 +75,27 @@ public class Paper.Selection : Object {
         notify_property ("is-empty");
     }
 
+    /**
+     * Returns a copy of items so that the origin of their combined bounds is at 0,0.
+     * You should probably clear the selection afterwards with commit ().
+     */
+    public Gee.Collection<Item>? copy_items () {
+        if (selected_items.is_empty) {
+            return null;
+        }
+
+        var bounds = get_bounds ();
+        var transform = new Gsk.Transform ().translate ({ -bounds.origin.x, -bounds.origin.y });
+
+        var copied_items = new Gee.ArrayList<Item> ();
+
+        foreach (var item in selected_items) {
+            copied_items.add (item.copy_transformed (transform));
+        }
+
+        return copied_items;
+    }
+
     public Graphene.Rect? get_bounds () {
         if (selected_items.is_empty) {
             return null;

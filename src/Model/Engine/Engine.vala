@@ -188,6 +188,41 @@ public class Paper.Engine : Object, Gdk.Paintable {
         maybe_queue_render (STROKES_CHANGED | TOOL_CHANGED);
     }
 
+    public Value? copy_selection () {
+        var items = content.copy_selection ();
+
+        if (items == null) {
+            return null;
+        }
+
+        /* The selection has been committed and cleared */
+        maybe_queue_render (STROKES_CHANGED | TOOL_CHANGED);
+
+        return items;
+    }
+
+    public void paste (Graphene.Point point, Value value) {
+        var transformed_point = viewport.widget_to_content_coords (point);
+
+        var transform = new Gsk.Transform ().translate (transformed_point);
+
+        var items = (Gee.Collection<Item>) value;
+        var bounds = Item.compute_bounds (items);
+        var center = bounds.get_center ();
+
+        transform = transform.translate ({ -center.x, -center.y });
+
+        var items_to_insert = new Gee.ArrayList<Item> ();
+        foreach (var item in items) {
+            var transformed_item = item.copy_transformed (transform);
+            items_to_insert.add (transformed_item);
+        }
+
+        content.insert_items (items_to_insert);
+
+        maybe_queue_render (STROKES_CHANGED | TOOL_CHANGED);
+    }
+
     public async void export_pdf (File target_file) throws Error {
         var exporter = new PdfExporter (renderer, content);
         yield exporter.export (target_file);
@@ -204,5 +239,9 @@ public class Paper.Engine : Object, Gdk.Paintable {
             document.get_page (i).get_size (null, out page_height);
             y += (float) page_height + 20;
         }
+    }
+
+    public static Type get_clipboard_type () {
+        return typeof (Gee.Collection);
     }
 }
