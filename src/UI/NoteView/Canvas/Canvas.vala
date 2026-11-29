@@ -7,6 +7,8 @@ public class Paper.Canvas : Granite.Bin {
     public ToolSelection tool_selection { private get; construct; }
     public Engine engine { private get; construct; }
 
+    private Menu menu;
+
     private InputHandler input_handler;
     private MoveHandler move_handler;
 
@@ -22,9 +24,33 @@ public class Paper.Canvas : Granite.Bin {
             cursor = drawing_cursor
         };
 
-        input_handler = new InputHandler (picture, tool_selection, engine);
-        move_handler = new MoveHandler (picture, engine);
+        menu = new Menu ();
 
-        child = picture;
+        var popover = new Gtk.PopoverMenu.from_model (menu) {
+            has_arrow = false,
+            halign = START,
+            valign = START
+        };
+        popover.show.connect (on_show_popover);
+
+        var popover_bin = new Gtk.PopoverBin () {
+            child = picture,
+            handle_input = true,
+            popover = popover,
+        };
+
+        child = popover_bin;
+
+        input_handler = new InputHandler (popover_bin, tool_selection, engine);
+        move_handler = new MoveHandler (popover_bin, engine);
+    }
+
+    private void on_show_popover (Gtk.Widget widget) {
+        var popover = (Gtk.Popover) widget;
+        var pointing_to = popover.pointing_to;
+        var pointing_variant = new Variant ("(dd)", (double) pointing_to.x, (double) pointing_to.y);
+
+        menu.remove_all ();
+        menu.append (_("Paste"), Action.print_detailed_name ("drawing-area.paste", pointing_variant));
     }
 }
