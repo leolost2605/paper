@@ -19,10 +19,6 @@ template $PaperPenbar: Granite.Bin {
       model: bind template.tool-selection as <$PaperToolSelection>.tools;
     }
 
-    Gtk.Separator {
-      orientation: horizontal;
-    }
-
     Gtk.MenuButton {
       icon-name: "list-add-symbolic";
       direction: right;
@@ -34,7 +30,7 @@ template $PaperPenbar: Granite.Bin {
     }
 
     Gtk.Button {
-      icon-name: "edit-undo";
+      icon-name: "edit-undo-symbolic";
       action-name: "drawing-area.undo";
 
       styles [
@@ -43,7 +39,7 @@ template $PaperPenbar: Granite.Bin {
     }
 
     Gtk.Button {
-      icon-name: "edit-redo";
+      icon-name: "edit-redo-symbolic";
       action-name: "drawing-area.redo";
 
       styles [
