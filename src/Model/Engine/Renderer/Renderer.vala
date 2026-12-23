@@ -39,7 +39,10 @@ public class Paper.Renderer : Object {
         content.view_mode.push_clip (snapshot, transformed_bounds, content.page_format);
         content.background.snapshot (snapshot, transformed_bounds);
 
-        snapshot_tilable (snapshot, transformed_bounds, content.pattern, scale);
+        if (content.pattern.active) {
+            snapshot_tilable (snapshot, transformed_bounds, content.pattern, scale);
+        }
+
         content.page_format.snapshot (snapshot, transformed_bounds);
         content.origin_indicator.snapshot (snapshot, transformed_bounds);
 
@@ -63,7 +66,11 @@ public class Paper.Renderer : Object {
         snapshot.push_clip (page.bounds);
 
         content.background.snapshot (snapshot, page.bounds);
-        snapshot_tilable (snapshot, page.bounds, content.pattern, 1.0f);
+
+        if (content.pattern.active) {
+            snapshot_tilable (snapshot, page.bounds, content.pattern, 1.0f);
+        }
+
         content.page_format.snapshot (snapshot, page.bounds);
 
         foreach (var item in content.get_items_intersecting_rect (page.bounds)) {
