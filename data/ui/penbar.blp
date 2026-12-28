@@ -29,22 +29,19 @@ template $PaperPenbar: Granite.Bin {
       orientation: horizontal;
     }
 
-    Gtk.Button {
-      icon-name: "edit-undo-symbolic";
-      action-name: "drawing-area.undo";
+    Granite.Box {
+      orientation: vertical;
+      child-spacing: half;
 
-      styles [
-        "large-icons",
-      ]
-    }
+      Gtk.Button {
+        icon-name: "edit-undo-symbolic";
+        action-name: "drawing-area.undo";
+      }
 
-    Gtk.Button {
-      icon-name: "edit-redo-symbolic";
-      action-name: "drawing-area.redo";
-
-      styles [
-        "large-icons",
-      ]
+      Gtk.Button {
+        icon-name: "edit-redo-symbolic";
+        action-name: "drawing-area.redo";
+      }
     }
 
     Gtk.Separator {
