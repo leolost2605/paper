@@ -13,6 +13,7 @@ public class Paper.LibrarySidebar : Granite.Bin {
     public Gtk.Expression name_expression { get; set; }
     public Gtk.Expression? icon_name_expression { get; set; }
     public Gtk.Expression? section_name_expression { get; set; }
+    public Gtk.Expression? context_menu_expression { get; set; }
 
     [GtkCallback]
     private void on_setup (Object obj) {
@@ -26,6 +27,7 @@ public class Paper.LibrarySidebar : Granite.Bin {
         var child = (LibrarySidebarChild) item.child;
         child.text = evaluate_string_expression (name_expression, item.item) ?? "Unknown Item";
         child.icon_name = evaluate_string_expression (icon_name_expression, item.item);
+        child.context_menu = (MenuModel?) evaluate_object_expression (context_menu_expression, item.item);
     }
 
     [GtkCallback]
@@ -50,7 +52,7 @@ public class Paper.LibrarySidebar : Granite.Bin {
         }
     }
 
-    private string? evaluate_string_expression (Gtk.Expression expression, Object? obj) {
+    private string? evaluate_string_expression (Gtk.Expression? expression, Object? obj) {
         if (expression == null || expression.get_value_type () != typeof (string)) {
             return null;
         }
@@ -62,15 +64,34 @@ public class Paper.LibrarySidebar : Granite.Bin {
 
         return val.get_string ();
     }
+
+    private Object? evaluate_object_expression (Gtk.Expression? expression, Object? obj) {
+        if (expression == null) {
+            return null;
+        }
+
+        Value val = {};
+        if (!expression.evaluate (obj, ref val)) {
+            return null;
+        }
+
+        return val.get_object ();
+    }
 }
 
 [GtkTemplate (ui = "/io/github/leolost2605/paper/ui/library-sidebar-child.ui")]
 private class Paper.LibrarySidebarChild : Granite.Bin {
     public string text { get; set; }
     public string? icon_name { get; set; }
+    public MenuModel? context_menu { get; set; }
 
     [GtkCallback]
     private bool string_to_bool (string? str) {
         return str != null;
+    }
+
+    [GtkCallback]
+    private bool object_to_bool (Object? obj) {
+        return obj != null;
     }
 }

@@ -16,6 +16,7 @@ template $PaperLibraryView: Adw.NavigationPage {
           name-expression: expr item as <$PaperFileList>.name;
           icon-name-expression: expr item as <$PaperFileList>.icon-name;
           section-name-expression: expr item as <$PaperFileList>.section-name;
+          context-menu-expression: expr item as <$PaperFileList>.context-menu;
 
           items: Gtk.FlattenListModel {
             model: Gio.ListStore sidebar_sections {

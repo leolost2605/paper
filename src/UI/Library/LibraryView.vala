@@ -8,11 +8,12 @@ public class Paper.LibraryView : Adw.NavigationPage {
     [GtkChild]
     private unowned ListStore sidebar_sections;
 
-    private BookmarksManager bookmarks;
     private Home home;
+    private BookmarksManager bookmarks;
 
     construct {
         home = new Home ();
+        bookmarks = new BookmarksManager ();
 
         var special_section = new ListStore (typeof (FileList));
         special_section.append (new FileList (_("Home"), home.files, home.uri, "user-home"));

@@ -2,17 +2,30 @@ using Gtk 4.0;
 using Granite 7.0;
 
 template $PaperLibrarySidebarChild: Granite.Bin {
-  child: Granite.Box {
-    orientation: horizontal;
-    child-spacing: half;
+  child: Gtk.PopoverBin popover_bin {
+    handle-input: bind $object_to_bool(template.context-menu);
 
-    Gtk.Image {
-      icon-name: bind template.icon-name;
-      visible: bind $string_to_bool(template.icon-name);
-    }
+    styles [ "padded-sidebar-child-content" ]
 
-    Gtk.Label {
-      label: bind template.text;
-    }
+    popover: Gtk.PopoverMenu {
+      halign: start;
+      valign: start;
+      has-arrow: false;
+      menu-model: bind template.context-menu;
+    };
+
+    child: Granite.Box {
+      orientation: horizontal;
+      child-spacing: half;
+
+      Gtk.Image {
+        icon-name: bind template.icon-name;
+        visible: bind $string_to_bool(template.icon-name);
+      }
+
+      Gtk.Label {
+        label: bind template.text;
+      }
+    };
   };
 }

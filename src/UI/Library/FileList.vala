@@ -27,6 +27,19 @@ public class Paper.FileList : Object {
     public bool is_special { get; set; default = true; }
 
     public string? section_name { owned get { return is_special ? _("Library") : _("Bookmarks"); } }
+    public MenuModel? context_menu {
+        owned get {
+            if (is_special) {
+                return null;
+            }
+
+            var remove = Action.print_detailed_name ("library.remove-bookmark", uri);
+
+            var menu = new Menu ();
+            menu.append (_("Remove from Bookmarks"), remove);
+            return menu;
+        }
+    }
 
     public FileList (string name, ListModel files, string? uri = null, string? icon_name = null) {
         Object (name: name, files: files, uri: uri, icon_name: icon_name);
