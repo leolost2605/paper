@@ -36,5 +36,10 @@
       <summary>List of viewports by state IDs.</summary>
       <description>A list of viewport states for each state ID.</description>
     </key>
+    <key name="bookmarks" type="as">
+      <default>[]</default>
+      <summary>List of bookmarked directories.</summary>
+      <description>A list of URIs to the directories that are currently bookmarked.</description>
+    </key>
   </schema>
 </schemalist>

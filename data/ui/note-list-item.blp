@@ -1,9 +1,11 @@
 using Gtk 4.0;
+using Gio 2.0;
 using Granite 7.0;
 
 template $PaperNoteListItem: Granite.Bin {
   child: Granite.ListItem {
-    menu-model: edit_menu;
+    menu-model: Gio.Menu context_menu {
+    };
 
     child: Gtk.TreeExpander {
       list-row: bind template.item as <Gtk.TreeListRow>;
@@ -22,9 +24,4 @@ template $PaperNoteListItem: Granite.Bin {
       };
     };
   };
-}
-
-menu edit_menu {
-  item (_("Delete"), "note-list.delete-note")
-  item (_("Rename"), "note-list.rename-note")
 }

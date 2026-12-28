@@ -29,6 +29,7 @@ files = [
     'Model' / 'Engine' / 'Renderer' / 'RenderNodeCache.vala',
     'Model' / 'Geometry' / 'Line.vala',
     'Model' / 'Geometry' / 'Point.vala',
+    'Model' / 'Library' / 'BookmarksManager.vala',
     'Model' / 'Library' / 'Directory.vala',
     'Model' / 'Library' / 'FileBase.vala',
     'Model' / 'Library' / 'FileModel.vala',

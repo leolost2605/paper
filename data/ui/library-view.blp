@@ -15,9 +15,12 @@ template $PaperLibraryView: Adw.NavigationPage {
         content: $PaperLibrarySidebar sidebar {
           name-expression: expr item as <$PaperFileList>.name;
           icon-name-expression: expr item as <$PaperFileList>.icon-name;
+          section-name-expression: expr item as <$PaperFileList>.section-name;
 
-          items: Gio.ListStore sidebar_items {
-            item-type: typeof<$PaperFileList>;
+          items: Gtk.FlattenListModel {
+            model: Gio.ListStore sidebar_sections {
+              item-type: typeof<Gio.ListModel>;
+            };
           };
         };
 

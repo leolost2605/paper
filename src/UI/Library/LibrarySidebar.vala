@@ -24,32 +24,39 @@ public class Paper.LibrarySidebar : Granite.Bin {
     private void on_bind (Object obj) {
         var item = (Gtk.ListItem) obj;
         var child = (LibrarySidebarChild) item.child;
-        child.text = evaluate_name_expression (item.item);
-        child.icon_name = evaluate_icon_name_expression (item.item);
+        child.text = evaluate_string_expression (name_expression, item.item) ?? "Unknown Item";
+        child.icon_name = evaluate_string_expression (icon_name_expression, item.item);
     }
 
-    private string evaluate_name_expression (Object? obj) {
-        if (name_expression == null || name_expression.get_value_type () != typeof (string)) {
-            warning ("Invalid name expression set");
-            return "Unknown Item";
-        }
-
-        Value val = {};
-        if (!name_expression.evaluate (obj, ref val)) {
-            warning ("Failed to evaluate name expression");
-            return "Unknown Item";
-        }
-
-        return val.get_string ();
+    [GtkCallback]
+    private void on_header_setup (Object obj) {
+        // Currently does nothing
     }
 
-    private string? evaluate_icon_name_expression (Object? obj) {
-        if (icon_name_expression == null || icon_name_expression.get_value_type () != typeof (string)) {
+    [GtkCallback]
+    private void on_header_bind (Object obj) {
+        var header = (Gtk.ListHeader) obj;
+
+        var section_name = evaluate_string_expression (section_name_expression, header.item);
+
+        if (section_name != null) {
+            var label = new Gtk.Label ("<b>" + section_name + "</b>") {
+                halign = START,
+                use_markup = true
+            };
+            header.child = label;
+        } else {
+            header.child = null;
+        }
+    }
+
+    private string? evaluate_string_expression (Gtk.Expression expression, Object? obj) {
+        if (expression == null || expression.get_value_type () != typeof (string)) {
             return null;
         }
 
         Value val = {};
-        if (!icon_name_expression.evaluate (obj, ref val)) {
+        if (!expression.evaluate (obj, ref val)) {
             return null;
         }
 

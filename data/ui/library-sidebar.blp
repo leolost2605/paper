@@ -21,6 +21,11 @@ template $PaperLibrarySidebar: Granite.Bin {
           bind => $on_bind();
         };
 
+        header-factory: Gtk.SignalListItemFactory {
+          setup => $on_header_setup();
+          bind => $on_header_bind();
+        };
+
         styles [
           "navigation-sidebar",
         ]

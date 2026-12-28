@@ -20,6 +20,14 @@ public class Paper.FileList : Object {
 
     public string? icon_name { get; construct; }
 
+    /**
+     * Whether this file list is a special list (e.g. home, recents, favorites) or
+     * just a bookmark.
+     */
+    public bool is_special { get; set; default = true; }
+
+    public string? section_name { owned get { return is_special ? _("Library") : _("Bookmarks"); } }
+
     public FileList (string name, ListModel files, string? uri = null, string? icon_name = null) {
         Object (name: name, files: files, uri: uri, icon_name: icon_name);
     }
