@@ -10,4 +10,5 @@ public enum Paper.RenderFlags {
     ZOOM_CHANGED,
     TRANSLATION_CHANGED,
     STROKES_CHANGED,
+    STYLE_CHANGED,
 }

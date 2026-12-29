@@ -5,7 +5,7 @@
 
 public class Paper.Renderer : Object {
     private const RenderFlags TOOL_CHANGED_MASK = TOOL_CHANGED | ZOOM_CHANGED | TRANSLATION_CHANGED;
-    private const RenderFlags CONTENT_CHANGED_MASK = ZOOM_CHANGED | TRANSLATION_CHANGED | STROKES_CHANGED;
+    private const RenderFlags CONTENT_CHANGED_MASK = ZOOM_CHANGED | TRANSLATION_CHANGED | STROKES_CHANGED | STYLE_CHANGED;
 
     private RenderNodeCache cache;
     private ItemRenderer item_renderer;
@@ -27,6 +27,7 @@ public class Paper.Renderer : Object {
     }
 
     private Gsk.RenderNode create_content_node (Content content, Viewport viewport, Graphene.Rect bounds) {
+        var style = content.document_style;
         var transform = viewport.get_transform ();
         var scale = viewport.zoom;
 
@@ -36,21 +37,21 @@ public class Paper.Renderer : Object {
 
         var transformed_bounds = transform.invert ().transform_bounds (bounds);
 
-        content.view_mode.push_clip (snapshot, transformed_bounds, content.page_format);
-        content.background.snapshot (snapshot, transformed_bounds);
+        style.view_mode.push_clip (snapshot, transformed_bounds, style.page_format);
+        style.background.snapshot (snapshot, transformed_bounds);
 
-        if (content.pattern.active) {
-            snapshot_tilable (snapshot, transformed_bounds, content.pattern, scale);
+        if (style.pattern.active) {
+            snapshot_tilable (snapshot, transformed_bounds, style.pattern, scale);
         }
 
-        content.page_format.snapshot (snapshot, transformed_bounds);
-        content.origin_indicator.snapshot (snapshot, transformed_bounds);
+        style.page_format.snapshot (snapshot, transformed_bounds);
+        style.origin_indicator.snapshot (snapshot, transformed_bounds);
 
         foreach (var item in content.get_items_intersecting_rect (transformed_bounds)) {
             snapshot_item (snapshot, content.selection, item, scale);
         }
 
-        content.view_mode.pop_clip (snapshot);
+        style.view_mode.pop_clip (snapshot);
 
         snapshot.restore ();
 
@@ -58,6 +59,7 @@ public class Paper.Renderer : Object {
     }
 
     public void snapshot_page (Content content, Gtk.Snapshot snapshot, Page page) {
+        var style = content.document_style;
         var transform = page.get_transform ();
 
         snapshot.save ();
@@ -65,13 +67,13 @@ public class Paper.Renderer : Object {
 
         snapshot.push_clip (page.bounds);
 
-        content.background.snapshot (snapshot, page.bounds);
+        style.background.snapshot (snapshot, page.bounds);
 
-        if (content.pattern.active) {
-            snapshot_tilable (snapshot, page.bounds, content.pattern, 1.0f);
+        if (style.pattern.active) {
+            snapshot_tilable (snapshot, page.bounds, style.pattern, 1.0f);
         }
 
-        content.page_format.snapshot (snapshot, page.bounds);
+        style.page_format.snapshot (snapshot, page.bounds);
 
         foreach (var item in content.get_items_intersecting_rect (page.bounds)) {
             snapshot_item (snapshot, null, item, 1.0f);

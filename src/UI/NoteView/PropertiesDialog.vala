@@ -4,10 +4,10 @@
 */
 
 public class Paper.PropertiesDialog : Gtk.Window {
-    public Content content { get; construct; }
+    public DocumentStyle style { get; construct; }
 
-    public PropertiesDialog (Content content) {
-        Object (content: content);
+    public PropertiesDialog (DocumentStyle style) {
+        Object (style: style);
     }
 
     construct {
@@ -18,8 +18,8 @@ public class Paper.PropertiesDialog : Gtk.Window {
         var page_format_switch = new Gtk.Switch () {
             valign = CENTER
         };
-        content.page_format.bind_property ("active", page_format_switch, "active", SYNC_CREATE | BIDIRECTIONAL);
-        content.page_format.bind_property ("active", page_format_switch, "state", SYNC_CREATE);
+        style.page_format.bind_property ("active", page_format_switch, "active", SYNC_CREATE | BIDIRECTIONAL);
+        style.page_format.bind_property ("active", page_format_switch, "state", SYNC_CREATE);
 
         var page_format_header_grid = new Gtk.Grid ();
         page_format_header_grid.add_css_class ("preferences-grid");
@@ -34,7 +34,7 @@ public class Paper.PropertiesDialog : Gtk.Window {
         var page_format_width_spin = new Gtk.SpinButton.with_range (0, 1000, 1) {
             valign = CENTER,
         };
-        content.page_format.bind_property ("width", page_format_width_spin, "value", SYNC_CREATE | BIDIRECTIONAL);
+        style.page_format.bind_property ("width", page_format_width_spin, "value", SYNC_CREATE | BIDIRECTIONAL);
 
         var page_format_height_label = new Gtk.Label (_("Height:")) {
             hexpand = true,
@@ -44,7 +44,7 @@ public class Paper.PropertiesDialog : Gtk.Window {
         var page_format_height_spin = new Gtk.SpinButton.with_range (0, 1000, 1) {
             valign = CENTER,
         };
-        content.page_format.bind_property ("height", page_format_height_spin, "value", SYNC_CREATE | BIDIRECTIONAL);
+        style.page_format.bind_property ("height", page_format_height_spin, "value", SYNC_CREATE | BIDIRECTIONAL);
 
         var page_format_grid = new Gtk.Grid ();
         page_format_grid.add_css_class ("preferences-grid");
@@ -56,7 +56,7 @@ public class Paper.PropertiesDialog : Gtk.Window {
         var page_format_revealer = new Gtk.Revealer () {
             child = page_format_grid
         };
-        content.page_format.bind_property ("active", page_format_revealer, "reveal-child", SYNC_CREATE);
+        style.page_format.bind_property ("active", page_format_revealer, "reveal-child", SYNC_CREATE);
 
         var page_format_box = new Granite.Box (VERTICAL, SINGLE);
         page_format_box.append (page_format_header_grid);
@@ -82,8 +82,8 @@ public class Paper.PropertiesDialog : Gtk.Window {
         var pattern_switch = new Gtk.Switch () {
             valign = CENTER
         };
-        content.pattern.bind_property ("active", pattern_switch, "active", SYNC_CREATE | BIDIRECTIONAL);
-        content.pattern.bind_property ("active", pattern_switch, "state", SYNC_CREATE);
+        style.pattern.bind_property ("active", pattern_switch, "active", SYNC_CREATE | BIDIRECTIONAL);
+        style.pattern.bind_property ("active", pattern_switch, "state", SYNC_CREATE);
 
         var pattern_header_grid = new Gtk.Grid ();
         pattern_header_grid.add_css_class ("preferences-grid");
@@ -97,10 +97,10 @@ public class Paper.PropertiesDialog : Gtk.Window {
 
         var name_expression = new Gtk.PropertyExpression (typeof (PatternStyle), null, "name");
 
-        var pattern_style_dropdown = new Gtk.DropDown (content.pattern.style, name_expression) {
+        var pattern_style_dropdown = new Gtk.DropDown (style.pattern.style, name_expression) {
             valign = CENTER,
         };
-        content.pattern.style.bind_property ("selected", pattern_style_dropdown, "selected", SYNC_CREATE | BIDIRECTIONAL);
+        style.pattern.style.bind_property ("selected", pattern_style_dropdown, "selected", SYNC_CREATE | BIDIRECTIONAL);
 
         var pattern_width_label = new Gtk.Label (_("Width:")) {
             hexpand = true,
@@ -110,7 +110,7 @@ public class Paper.PropertiesDialog : Gtk.Window {
         var pattern_width_spin = new Gtk.SpinButton.with_range (0, 1000, 1) {
             valign = CENTER,
         };
-        content.pattern.bind_property ("width", pattern_width_spin, "value", SYNC_CREATE | BIDIRECTIONAL);
+        style.pattern.bind_property ("width", pattern_width_spin, "value", SYNC_CREATE | BIDIRECTIONAL);
 
         var pattern_height_label = new Gtk.Label (_("Height:")) {
             hexpand = true,
@@ -120,7 +120,7 @@ public class Paper.PropertiesDialog : Gtk.Window {
         var pattern_height_spin = new Gtk.SpinButton.with_range (0, 1000, 1) {
             valign = CENTER,
         };
-        content.pattern.bind_property ("height", pattern_height_spin, "value", SYNC_CREATE | BIDIRECTIONAL);
+        style.pattern.bind_property ("height", pattern_height_spin, "value", SYNC_CREATE | BIDIRECTIONAL);
 
         var pattern_grid = new Gtk.Grid ();
         pattern_grid.add_css_class ("preferences-grid");
@@ -134,7 +134,7 @@ public class Paper.PropertiesDialog : Gtk.Window {
         var pattern_revealer = new Gtk.Revealer () {
             child = pattern_grid
         };
-        content.pattern.bind_property ("active", pattern_revealer, "reveal-child", SYNC_CREATE);
+        style.pattern.bind_property ("active", pattern_revealer, "reveal-child", SYNC_CREATE);
 
         var pattern_box = new Granite.Box (VERTICAL, SINGLE);
         pattern_box.append (pattern_header_grid);
@@ -148,8 +148,8 @@ public class Paper.PropertiesDialog : Gtk.Window {
         var origin_indicator_switch = new Gtk.Switch () {
             valign = CENTER
         };
-        content.origin_indicator.bind_property ("active", origin_indicator_switch, "active", SYNC_CREATE | BIDIRECTIONAL);
-        content.origin_indicator.bind_property ("active", origin_indicator_switch, "state", SYNC_CREATE);
+        style.origin_indicator.bind_property ("active", origin_indicator_switch, "active", SYNC_CREATE | BIDIRECTIONAL);
+        style.origin_indicator.bind_property ("active", origin_indicator_switch, "state", SYNC_CREATE);
 
         var origin_indicator_grid = new Gtk.Grid ();
         origin_indicator_grid.add_css_class ("preferences-grid");

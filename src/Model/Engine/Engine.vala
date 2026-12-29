@@ -34,6 +34,7 @@ public class Paper.Engine : Object, Gdk.Paintable {
         if (this.content != null) {
             content.undo_stack.notify.disconnect (on_undo_stack_notify);
             content.selection.notify.disconnect (on_selection_notify);
+            content.document_style.changed.disconnect (on_style_changed);
         }
 
         this.content = content;
@@ -41,6 +42,7 @@ public class Paper.Engine : Object, Gdk.Paintable {
         if (this.content != null) {
             content.undo_stack.notify.connect (on_undo_stack_notify);
             content.selection.notify.connect (on_selection_notify);
+            content.document_style.changed.connect (on_style_changed);
         }
 
         if (tool != null && this.content != null) {
@@ -62,6 +64,10 @@ public class Paper.Engine : Object, Gdk.Paintable {
 
     private void on_selection_notify () {
         notify_property ("has-selection");
+    }
+
+    private void on_style_changed () {
+        maybe_queue_render (STYLE_CHANGED);
     }
 
     public void load_tool (Tool? tool) {

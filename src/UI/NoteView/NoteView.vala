@@ -78,7 +78,7 @@ public class Paper.NoteView : Adw.NavigationPage {
             return;
         }
 
-        var dialog = new PropertiesDialog (current_note.content) {
+        var dialog = new PropertiesDialog (current_note.content.document_style) {
             transient_for = (Gtk.Window) get_root (),
         };
         dialog.present ();
