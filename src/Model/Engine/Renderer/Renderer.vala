@@ -4,7 +4,7 @@
  */
 
 public class Paper.Renderer : Object {
-    private const RenderFlags TOOL_CHANGED_MASK = TOOL_CHANGED;
+    private const RenderFlags TOOL_CHANGED_MASK = TOOL_CHANGED | ZOOM_CHANGED | TRANSLATION_CHANGED;
     private const RenderFlags CONTENT_CHANGED_MASK = ZOOM_CHANGED | TRANSLATION_CHANGED | STROKES_CHANGED;
 
     private RenderNodeCache cache;
