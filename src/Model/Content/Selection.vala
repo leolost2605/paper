@@ -43,14 +43,18 @@ public class Paper.Selection : Object {
         removed_items = new Gee.ArrayList<Item> ();
         added_items = new Gee.ArrayList<Item> ();
 
-        foreach (var item in selected_items) {
-            var transformed_item = item.copy_transformed (current_transform);
+        /* If it's identity we can just leave the items in place. This also makes sure
+           we don't create unnecessary undo operations. */
+        if (current_transform.get_category () != IDENTITY) {
+            foreach (var item in selected_items) {
+                var transformed_item = item.copy_transformed (current_transform);
 
-            items.remove (item);
-            items.add (transformed_item);
+                items.remove (item);
+                items.add (transformed_item);
 
-            removed_items.add (item);
-            added_items.add (transformed_item);
+                removed_items.add (item);
+                added_items.add (transformed_item);
+            }
         }
 
         selected_items.clear ();

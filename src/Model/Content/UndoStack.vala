@@ -74,6 +74,10 @@ public class Paper.UndoStack : Object {
     }
 
     public void notify_selection_committed (Gee.Collection<Item> removed_items, Gee.Collection<Item> added_items) {
+        if (removed_items.is_empty && added_items.is_empty) {
+            return;
+        }
+
         clear_ops_above_iterator ();
 
         stack.add (new Operation.selection_committed (removed_items, added_items));
