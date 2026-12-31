@@ -11,6 +11,7 @@ files = [
     'Model' / 'Content' / 'DocumentStyle' / 'Tilable' / 'Background' / 'WhiteBackground.vala',
     'Model' / 'Content' / 'DocumentStyle' / 'Tilable' / 'Pattern' / 'GridStyle.vala',
     'Model' / 'Content' / 'DocumentStyle' / 'Tilable' / 'Pattern' / 'Pattern.vala',
+    'Model' / 'Content' / 'DocumentStyle' / 'Tilable' / 'Pattern' / 'PatternManager.vala',
     'Model' / 'Content' / 'DocumentStyle' / 'Tilable' / 'Pattern' / 'PatternStyle.vala',
     'Model' / 'Content' / 'DocumentStyle' / 'Tilable' / 'Tilable.vala',
     'Model' / 'Content' / 'DocumentStyle' / 'ViewMode' / 'InfiniteViewMode.vala',

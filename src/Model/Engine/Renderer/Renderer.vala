@@ -40,8 +40,8 @@ public class Paper.Renderer : Object {
         style.view_mode.push_clip (snapshot, transformed_bounds, style.page_format);
         style.background.snapshot (snapshot, transformed_bounds);
 
-        if (style.pattern.active) {
-            snapshot_tilable (snapshot, transformed_bounds, style.pattern, scale);
+        foreach (var tilable in style.get_tilables ()) {
+            snapshot_tilable (snapshot, transformed_bounds, tilable, scale);
         }
 
         style.page_format.snapshot (snapshot, transformed_bounds);
@@ -69,8 +69,8 @@ public class Paper.Renderer : Object {
 
         style.background.snapshot (snapshot, page.bounds);
 
-        if (style.pattern.active) {
-            snapshot_tilable (snapshot, page.bounds, style.pattern, 1.0f);
+        foreach (var tilable in style.get_tilables ()) {
+            snapshot_tilable (snapshot, page.bounds, tilable, 1.0f);
         }
 
         style.page_format.snapshot (snapshot, page.bounds);

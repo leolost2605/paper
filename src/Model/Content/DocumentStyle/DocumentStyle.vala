@@ -17,7 +17,7 @@ public class Paper.DocumentStyle : Object {
 
     public ViewMode view_mode { get; private set; }
     public Background background { get; private set; }
-    public Pattern pattern { get; private set; }
+    public PatternManager pattern { get; private set; }
     public PageFormat page_format { get; private set; }
     public OriginIndicator origin_indicator { get; private set; }
 
@@ -29,7 +29,7 @@ public class Paper.DocumentStyle : Object {
         view_mode = new InfiniteViewMode ();
         background = new WhiteBackground ();
 
-        pattern = new Pattern (database);
+        pattern = new PatternManager (database);
         pattern.notify.connect (emit_changed);
 
         page_format = new PageFormat ();
@@ -41,5 +41,15 @@ public class Paper.DocumentStyle : Object {
 
     private void emit_changed () {
         changed ();
+    }
+
+    public Gee.Collection<Tilable> get_tilables () {
+        var collection = new Gee.ArrayList<Tilable> ();
+
+        if (pattern.active) {
+            collection.add (pattern.get_tilable ());
+        }
+
+        return collection;
     }
 }
